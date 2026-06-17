@@ -1,0 +1,503 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashank Krishna | Portfolio</title>
+    <style>
+        /* Base Reset & Theme Settings matching Premium Dark UI Template */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #c5c6c7;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation Header Line */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #45f3ff;
+        }
+
+        .btn-contact {
+            background: #1f2833;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid #45f3ff;
+            color: #45f3ff;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            background: #45f3ff;
+            color: #0b0c10;
+            box-shadow: 0 0 15px rgba(69, 243, 255, 0.4);
+        }
+
+        /* Hero Layout Structure */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 2rem auto 4rem;
+            padding: 0 4rem;
+            min-height: 75vh;
+        }
+
+        .hero-text {
+            flex: 1.2;
+            max-width: 650px;
+        }
+
+        .hero-text h2 {
+            color: #45f3ff;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+        }
+
+        .hero-text h1 {
+            color: #ffffff;
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #c5c6c7;
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: #45f3ff;
+            color: #0b0c10;
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(69, 243, 255, 0.4);
+        }
+
+        .btn-secondary {
+            border-bottom: 2px solid #c5c6c7;
+            padding-bottom: 4px;
+            font-weight: 500;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .btn-secondary:hover {
+            color: #45f3ff;
+            border-color: #45f3ff;
+        }
+
+        /* Abstract Tech Component replacing the visual image asset */
+        .hero-graphic {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .tech-grid {
+            width: 320px;
+            height: 320px;
+            border: 1px solid rgba(69, 243, 255, 0.08);
+            background-image: linear-gradient(rgba(69, 243, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(69, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            position: relative;
+            border-radius: 8px;
+        }
+
+        .tech-box {
+            position: absolute;
+            background: rgba(31, 40, 51, 0.85);
+            border: 1px solid #45f3ff;
+            padding: 1.25rem;
+            border-radius: 6px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        .box-1 { top: 15%; left: -15%; width: 220px; }
+        .box-2 { bottom: 20%; right: -15%; width: 230px; border-color: #66fcf1; }
+
+        .tech-box h3 { color: #ffffff; font-size: 0.95rem; margin-bottom: 0.3rem; font-weight: 600;}
+        .tech-box p { font-size: 0.8rem; color: #45f3ff; font-family: monospace; }
+
+        /* Dynamic Section Headline Standards */
+        .section-title {
+            text-align: center;
+            margin: 6rem auto 3rem;
+            max-width: 600px;
+        }
+
+        .section-title p {
+            color: #45f3ff;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        /* Portfolio Layout Grid Setup */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 4rem 6rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: #1f2833;
+            border: 1px solid rgba(255,255,255,0.03);
+            padding: 2.5rem;
+            border-radius: 6px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #45f3ff;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+
+        .project-tags {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #45f3ff;
+            margin-bottom: 0.6rem;
+            font-family: monospace;
+        }
+
+        .project-card h3 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: #c5c6c7;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            font-size: 0.9rem;
+            color: #ffffff;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: #45f3ff;
+        }
+
+        /* Info Grid Matrix (Experience split profiles) */
+        .info-split {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 5rem;
+        }
+
+        .info-block h3 {
+            color: #ffffff;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.8rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .info-block h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: #45f3ff;
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+        }
+
+        .info-item h4 {
+            color: #45f3ff;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .info-item .sub {
+            font-size: 0.85rem;
+            color: #858688;
+            margin: 0.2rem 0 0.5rem;
+            font-family: monospace;
+        }
+
+        .info-item p {
+            font-size: 0.95rem;
+            color: #c5c6c7;
+        }
+
+        /* Tech Badges */
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            background: rgba(69, 243, 255, 0.05);
+            color: #45f3ff;
+            border: 1px solid rgba(69, 243, 255, 0.15);
+            padding: 0.3rem 0.7rem;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        /* Structural Footer Configs */
+        footer {
+            background: #0b0c10;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            padding: 4rem 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            color: #858688;
+        }
+
+        .footer-meta {
+            font-size: 0.85rem;
+            color: #45f3ff !important;
+            margin-top: 0.8rem;
+            font-family: monospace;
+        }
+
+        /* Responsive UI Adjustments mapping structural viewport variants */
+        @media (max-width: 900px) {
+            header { padding: 1.5rem; }
+            nav { display: none; }
+            .hero { flex-direction: column; text-align: center; padding: 1.5rem; margin: 1rem auto; }
+            .hero-text h1 { font-size: 2.6rem; }
+            .cta-buttons { justify-content: center; }
+            .hero-graphic { display: none; }
+            .container { padding: 1.5rem; }
+            .info-split { grid-template-columns: 1fr; gap: 3rem; padding-top: 3rem; margin-top: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">SHASHANK.DEV</div>
+        <nav>
+            <a href="#projects">Portfolio</a>
+            <a href="#about">About Track</a>
+            <a href="mailto:sshasshankssrivasstava@gmail.com" class="btn-contact">Contact me</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h2>CROSS-PLATFORM ENGINEER</h2>
+            <h1>Your go-to engineer for production projects</h1>
+            <p>Bringing engineering utility, dynamic financial tool scaling, and intelligent mobile solutions to life with clean, highly efficient architecture blueprints.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn-primary">View projects</a>
+                <a href="mailto:sshasshankssrivasstava@gmail.com" class="btn-secondary">Get in touch</a>
+            </div>
+        </div>
+
+        <div class="hero-graphic">
+            <div class="tech-grid">
+                <div class="tech-box box-1">
+                    <h3>Problem Solving</h3>
+                    <p>450+ LeetCode Solved</p>
+                </div>
+                <div class="tech-box box-2">
+                    <h3>Architecture Stack</h3>
+                    <p>React Native & Android Studio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-title" id="projects">
+        <p>Portfolio</p>
+        <h2>Discover what I've created</h2>
+    </div>
+
+    <div class="container">
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div>
+                    <div class="project-tags">Web Application • Finance Metric Engine</div>
+                    <h3>Smart EMI Calculator</h3>
+                    <p>A fast, responsive, high-performance web deployment optimized for programmatic computational processing of flexible banking scale data streams.</p>
+                </div>
+                <a href="https://smart-emi-calculator-ecru.vercel.app/" target="_blank" class="project-link">View Live Project ↗</a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-tags">React Native • Gemini AI • Mobile Layer</div>
+                    <h3>SwastyaMuni</h3>
+                    <p>Integrated Google Gemini core components into a native framework infrastructure layout, deploying localized parameters for natural health management across iOS and Android ecosystems.</p>
+                </div>
+                <span class="project-link" style="color: #858688;">Cross-Platform Mobile App</span>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <div class="project-tags">React Native • Appwrite Storage • UI Animatable</div>
+                    <h3>Aora Video Sharing</h3>
+                    <p>Constructed an immersive social rendering architecture, utilizing Appwrite cloud models for secure asset management along with automated fluid asset animation flows.</p>
+                </div>
+                <span class="project-link" style="color: #858688;">Cross-Platform Mobile App</span>
+            </div>
+
+        </div>
+
+        <div class="info-split" id="about">
+            
+            <div class="info-block">
+                <h3>Achievements & Stack</h3>
+                
+                <div class="info-item">
+                    <h4>Winner: Hack Wars Hackathon</h4>
+                    <p class="sub">Chandigarh University, 2023</p>
+                    <p>Secured 1st place in regional innovation tracks by building "ERA", an intuitive software model focusing on functional utilities in the healthcare engine space.</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>Winner: Code Relay Championship</h4>
+                    <p class="sub">Chandigarh University, 2023</p>
+                    <p>Ranked 1st overall while leading competitive programmatic solution sprints under strict timeframe conditions.</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>Core Technology Index</h4>
+                    <div class="tech-badges">
+                        <span class="badge">Java</span>
+                        <span class="badge">JavaScript</span>
+                        <span class="badge">React Native</span>
+                        <span class="badge">NativeWind</span>
+                        <span class="badge">Android Studio</span>
+                        <span class="badge">VS Code</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <h3>Education & Credentials</h3>
+                
+                <div class="info-item">
+                    <h4>Chandigarh University</h4>
+                    <p class="sub">B.Tech / Computer Science Track • CGPA 7.6 (Grad 2026)</p>
+                    <p>Developing specialized system models, core architecture methodologies, and complex algorithmic practices.</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>Professional Specialization Tracks</h4>
+                    <p class="sub">IBM & Google Verification Credentials</p>
+                    <ul style="list-style: none; margin-top: 0.5rem; font-size: 0.9rem;">
+                        <li style="margin-bottom: 0.4rem;">• AI-Based Early Disease Detection Using Medical Imaging (CU Course)</li>
+                        <li style="margin-bottom: 0.4rem;">• Maximize Productivity with AI Tools (Google Verified)</li>
+                        <li style="margin-bottom: 0.4rem;">• Python Fundamentals Engineering Track (IBM Verified)</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Shashank Krishna. Custom built with semantic HTML & CSS layout matrices.</p>
+        <p class="footer-meta">GitHub: shashank-krishna | Phone: 7754081050 | Mail: sshasshankssrivasstava@gmail.com</p>
+    </footer>
+
+</body>
+</html>
